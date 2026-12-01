@@ -1,0 +1,42 @@
+{
+  "best_model": "Ridge",
+  "results": [
+    {
+      "model": "Linear Regression",
+      "cv_r2": 0.7807,
+      "test_r2": 0.8212,
+      "test_mae": 0.048,
+      "test_rmse": 0.0679
+    },
+    {
+      "model": "Ridge",
+      "cv_r2": 0.7808,
+      "test_r2": 0.8209,
+      "test_mae": 0.048,
+      "test_rmse": 0.068
+    },
+    {
+      "model": "Random Forest",
+      "cv_r2": 0.7342,
+      "test_r2": 0.8066,
+      "test_mae": 0.05,
+      "test_rmse": 0.0707
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_r2": 0.7348,
+      "test_r2": 0.8061,
+      "test_mae": 0.0485,
+      "test_rmse": 0.0708
+    }
+  ],
+  "features": [
+    "GRE Score",
+    "TOEFL Score",
+    "University Rating",
+    "SOP",
+    "LOR",
+    "CGPA",
+    "Research"
+  ]
+}
