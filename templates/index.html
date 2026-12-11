@@ -710,8 +710,6 @@
                     Rekomendasi akan muncul setelah prediksi.
                 </p>
             </div>
-        </section>
-
         <section class="card">
             <div class="section-heading">
                 <div class="section-icon">🏆</div>
@@ -721,7 +719,7 @@
                 </div>
             </div>
 
-            {% if metrics %}
+            {% if metrics and metrics.results %}
                 <p style="font-size:12px;color:#77748c;margin-bottom:12px;">
                     Model terbaik:
                     <strong>{{ metrics.best_model }}</strong>
@@ -732,31 +730,21 @@
                         <thead>
                             <tr>
                                 <th>Model</th>
+                                <th>CV R²</th>
+                                <th>Test R²</th>
                                 <th>MAE</th>
                                 <th>RMSE</th>
-                                <th>R²</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             {% for result in metrics.results %}
                             <tr>
-                                <td>
-                                    {{ result.get('model', result.get('name', result.get('Model', 'Tidak diketahui'))) }}
-                                </td>
-                                <td>
-                                    {{ result.get('MAE', result.get('mae', '-')) }}
-                                </td>
-                                <td>
-                                    {{ result.get('RMSE', result.get('rmse', '-')) }}
-                                </td>
-                                <td>
-                                    {{ result.get('R2', result.get('r2', result.get('R²', '-'))) }}
-                                </td>
-                            </tr>
-                            {% else %}
-                            <tr>
-                                <td colspan="4">Belum ada data evaluasi model.</td>
+                                <td>{{ result.model }}</td>
+                                <td>{{ "%.4f"|format(result.cv_r2) }}</td>
+                                <td>{{ "%.4f"|format(result.test_r2) }}</td>
+                                <td>{{ "%.4f"|format(result.test_mae) }}</td>
+                                <td>{{ "%.4f"|format(result.test_rmse) }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
@@ -766,11 +754,14 @@
                 <span class="best-model">
                     ✓ Model Terbaik: {{ metrics.best_model }}
                 </span>
+
             {% else %}
-                <p class="empty-state">Data evaluasi model belum tersedia.</p>
+                <p class="empty-state">
+                    Data evaluasi model belum tersedia.
+                </p>
             {% endif %}
         </section>
-
+        
     </div>
 
 </main>
